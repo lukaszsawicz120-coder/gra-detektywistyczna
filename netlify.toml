@@ -1,0 +1,3 @@
+[build]
+  command = "node zbuduj.js"
+  publish = "strona"

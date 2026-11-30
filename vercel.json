@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node zbuduj.js",
+  "outputDirectory": "strona",
+  "framework": null
+}

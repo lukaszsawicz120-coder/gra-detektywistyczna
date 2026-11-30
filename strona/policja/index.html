@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Serwer policyjny</title>
+  <link rel="stylesheet" href="../wspolne/policja.css">
+</head>
+<body>
+  <header class="pasek">
+    <div class="godlo" aria-hidden="true">
+      <svg viewBox="0 0 40 46" width="34" height="40"><path d="M20 1 L38 8 V22 C38 34 30 41 20 45 C10 41 2 34 2 22 V8 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 11 l3 7 7 .5-5.5 4.5 2 7-6.5-4-6.5 4 2-7L10 18.5l7-.5z" fill="currentColor"/></svg>
+    </div>
+    <div>
+      <div class="system" id="nazwa-systemu"></div>
+      <div class="jednostka" id="jednostka"></div>
+    </div>
+    <div class="uzytkownik" id="uzytkownik"></div>
+  </header>
+
+  <main id="aplikacja"></main>
+
+  <footer class="stopka">Połączenie szyfrowane · sesja monitorowana</footer>
+
+  <script>window.PREFIKS = "../";</script>
+  <script src="../dane.js"></script>
+  <script src="../wspolne/silnik.js"></script>
+  <script src="policja.js"></script>
+</body>
+</html>

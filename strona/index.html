@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Gra kryminalna</title>
+  <link rel="stylesheet" href="wspolne/gra.css">
+</head>
+<body>
+  <main class="kartka">
+    <div class="pieczatka">ŚCIŚLE TAJNE</div>
+    <h1 id="tytul"></h1>
+    <p class="podtytul" id="podtytul"></p>
+    <div class="wstep" id="wstep"></div>
+
+    <div class="kafle">
+      <a class="kafel" href="sledztwo/">
+        <strong>Śledztwo</strong>
+        <span>Wskazówki, sprawdzanie odpowiedzi i finał sprawy.</span>
+      </a>
+      <a class="kafel" href="policja/">
+        <strong>Serwer policyjny</strong>
+        <span>Potrzebujesz danych funkcjonariusza z dokumentów.</span>
+      </a>
+    </div>
+  </main>
+
+  <script>window.PREFIKS = "";</script>
+  <script src="dane.js"></script>
+  <script src="wspolne/silnik.js"></script>
+  <script>
+    const G = window.DANE.gra;
+    document.getElementById("tytul").textContent = G.tytul;
+    document.getElementById("podtytul").textContent = G.podtytul || "";
+    document.getElementById("wstep").append(Silnik.tekst(G.wstep));
+    document.title = G.tytul;
+  </script>
+</body>
+</html>

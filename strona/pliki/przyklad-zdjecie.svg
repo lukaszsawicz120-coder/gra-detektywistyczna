@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <rect width="640" height="400" fill="#8a8f86"/>
+  <rect y="250" width="640" height="150" fill="#6b6555"/>
+  <path d="M0 330 C160 300 300 360 640 310" stroke="#3d382f" stroke-width="10" fill="none" stroke-dasharray="18 10"/>
+  <path d="M0 350 C160 320 300 380 640 330" stroke="#3d382f" stroke-width="10" fill="none" stroke-dasharray="18 10"/>
+  <polygon points="380,250 420,140 560,140 600,250" fill="#5a4630"/>
+  <rect x="410" y="180" width="40" height="70" fill="#2e241a"/>
+  <text x="20" y="36" font-family="Courier New, monospace" font-size="22" fill="#fff">FOT. 1 — ZDJĘCIE PRZYKŁADOWE</text>
+  <text x="20" y="385" font-family="Courier New, monospace" font-size="16" fill="#fff">podmień na własne zdjęcie w strona/pliki/</text>
+</svg>

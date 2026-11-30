@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Śledztwo</title>
+  <link rel="stylesheet" href="../wspolne/gra.css">
+</head>
+<body>
+  <main class="kartka">
+    <a class="powrot" href="../">← Strona główna</a>
+    <h1 id="tytul"></h1>
+    <p class="podtytul" id="podtytul"></p>
+
+    <nav class="karty-menu">
+      <a href="#wskazowki">Wskazówki</a>
+      <a href="#pytania">Rozwiąż sprawę</a>
+      <a href="../policja/">Serwer policyjny</a>
+    </nav>
+
+    <section id="wskazowki">
+      <h2>Wskazówki</h2>
+      <p class="maly">Wybierz temat, w którym utknąłeś. Wskazówki odsłaniasz po kolei, od najdelikatniejszej. Ostatnia to zwykle pełne rozwiązanie.</p>
+      <div id="lista-wskazowek"></div>
+    </section>
+
+    <section id="pytania">
+      <h2>Rozwiąż sprawę</h2>
+      <div class="postep"><div class="postep-pasek" id="postep"></div></div>
+      <div id="lista-pytan"></div>
+      <div id="final"></div>
+    </section>
+
+    <p class="reset"><button id="reset" class="link">Zacznij grę od nowa (wyczyść postęp)</button></p>
+  </main>
+
+  <script>window.PREFIKS = "../";</script>
+  <script src="../dane.js"></script>
+  <script src="../wspolne/silnik.js"></script>
+  <script src="sledztwo.js"></script>
+</body>
+</html>
