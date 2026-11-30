@@ -150,6 +150,8 @@ Wcześniej notowany za wykroczenia drogowe.`,
   //  PYTANIA ŚLEDZTWA
   //  typ: "tekst" (gracz wpisuje) albo "wybor" (gracz wybiera z listy)
   //  odpowiedzi: lista poprawnych wariantów (wystarczy jeden pasujący)
+  //  falszyweTropy (opcjonalnie): zła odpowiedź -> komentarz, który gracz zobaczy,
+  //    gdy da się złapać na fałszywy trop (zamiast zwykłego "To się nie zgadza")
   // ------------------------------------------------------------------
   pytania: [
     {
@@ -157,6 +159,9 @@ Wcześniej notowany za wykroczenia drogowe.`,
       typ: "wybor",
       opcje: ["Ewa Lis", "Marek Wiśniewski", "Jan Kowal", "Zofia Dąb"],
       odpowiedzi: ["Marek Wiśniewski"],
+      falszyweTropy: {
+        "Ewa Lis": "Siostra zgłosiła zaginięcie, ale sprawdź jej alibi w aktach. To nie ona.",
+      },
     },
     {
       pytanie: "O której godzinie samochód sprawcy zarejestrowała kamera?",

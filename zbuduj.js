@@ -93,6 +93,8 @@ const pytania = (T.pytania || []).map((p, n) => {
     opcje: p.opcje || [],
     podpowiedzFormatu: p.podpowiedzFormatu || "",
     zamki: unikalne.map((o) => szyfrujHaslem({ token }, o)).sort(() => Math.random() - 0.5),
+    // fałszywe tropy: konkretna zła odpowiedź -> własny komentarz (też zaszyfrowany)
+    pulapki: Object.entries(p.falszyweTropy || {}).map(([odp, komentarz]) => szyfrujHaslem({ komentarz }, odp)),
   };
 });
 const kluczFinalu = crypto.createHash("sha256").update(tokeny.join("|"), "utf8").digest();

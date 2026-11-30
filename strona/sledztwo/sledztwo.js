@@ -81,8 +81,13 @@
           const token = await sprawdz(i, pole.value);
           przycisk.disabled = false;
           if (!token) {
+            let komentarz = null;
+            for (const pul of p.pulapki || []) {
+              const w = await odszyfrujHaslem(pul, pole.value);
+              if (w) { komentarz = w.komentarz; break; }
+            }
             info.className = "komunikat blad";
-            info.textContent = G.komunikatBledu || "Niepoprawna odpowiedź.";
+            info.textContent = komentarz || G.komunikatBledu || "Niepoprawna odpowiedź.";
             form.classList.remove("trzes"); void form.offsetWidth; form.classList.add("trzes");
             return;
           }
