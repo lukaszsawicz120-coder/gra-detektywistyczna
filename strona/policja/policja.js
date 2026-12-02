@@ -76,8 +76,10 @@
     );
     const zakladki = [
       ["akta", "Akta sprawy"],
-      ["foldery", "Zabezpieczone foldery"],
-      P.maRejestr ? ["rejestr", "Rejestr / wyszukiwarka"] : null,
+      konto.galeria.length ? ["galeria", "Galeria z oględzin"] : null,
+      ...konto.zakladki.map((z, i) => ["zakladka-" + i, z.nazwa]),
+      P.maRejestr ? ["rejestr", "Wyszukiwarka osób"] : null,
+      konto.foldery.length ? ["foldery", "Zabezpieczone foldery"] : null,
     ].filter(Boolean);
 
     const nav = el("nav", { class: "menu" },
@@ -87,7 +89,15 @@
     );
 
     let tresc;
-    if (zakladka === "akta") tresc = widokListy("Akta sprawy", konto.dokumenty, konto.powitanie);
+    if (zakladka === "akta") {
+      tresc = widokListy("Akta sprawy", konto.dokumenty, konto.powitanie);
+      tresc.splice(3, 0, widokMetryki());
+    }
+    else if (zakladka === "galeria") tresc = widokGalerii();
+    else if (zakladka.startsWith("zakladka-")) {
+      const z = konto.zakladki[Number(zakladka.slice(9))];
+      tresc = widokListy(z.nazwa, z.dokumenty, null, { powrot: () => panelGlowny(zakladka) });
+    }
     else if (zakladka === "foldery") tresc = widokFolderow();
     else if (zakladka === "folder") tresc = widokFolderu(argument);
     else if (zakladka === "rejestr") tresc = widokRejestru();
@@ -97,9 +107,39 @@
     window.scrollTo(0, 0);
   }
 
-  function widokListy(naglowek, dokumenty, wstep, wroc) {
+  function widokMetryki() {
+    if (!konto.metryka.length) return null;
+    return el("dl", { class: "metryka" },
+      konto.metryka.flatMap(([k, v]) => [el("dt", {}, k), el("dd", { class: /status/i.test(k) ? "status" : null }, v)])
+    );
+  }
+
+  function widokGalerii() {
+    const powieksz = (g) => {
+      const lupa = el("div", { class: "lupa", onclick: () => lupa.remove() },
+        el("img", { src: window.Silnik.sciezka(g.obraz), alt: g.podpis || "" }),
+        el("p", {}, g.podpis || "")
+      );
+      document.body.append(lupa);
+    };
     return [
-      wroc ? el("button", { class: "wstecz", onclick: wroc }, "← Wróć") : null,
+      el("h1", {}, "Galeria z oględzin"),
+      el("p", { class: "maly" }, "Kliknij zdjęcie, aby je powiększyć."),
+      el("div", { class: "galeria" },
+        konto.galeria.map((g) =>
+          el("figure", {},
+            el("img", { src: window.Silnik.sciezka(g.obraz), alt: g.podpis || "", tabindex: "0", onclick: () => powieksz(g), onkeydown: (e) => e.key === "Enter" && powieksz(g) }),
+            el("figcaption", {}, g.podpis || "")
+          )
+        )
+      ),
+    ];
+  }
+
+  function widokListy(naglowek, dokumenty, wstep, opcje) {
+    const { wstecz, powrot } = opcje || {};
+    return [
+      wstecz ? el("button", { class: "wstecz", onclick: wstecz }, "← Wróć") : null,
       el("h1", {}, naglowek),
       wstep ? el("div", { class: "powitanie" }, tekst(wstep)) : null,
       dokumenty.length
@@ -107,7 +147,7 @@
             el("thead", {}, el("tr", {}, el("th", {}, "Sygnatura"), el("th", {}, "Dokument"), el("th", {}, "Data"))),
             el("tbody", {},
               dokumenty.map((d) =>
-                el("tr", { tabindex: "0", onclick: () => panelGlowny("dokument", { dok: d, wroc: () => (wroc ? wroc() : panelGlowny("akta")) }),
+                el("tr", { tabindex: "0", onclick: () => panelGlowny("dokument", { dok: d, wroc: () => (powrot ? powrot() : panelGlowny("akta")) }),
                     onkeydown: (e) => e.key === "Enter" && e.currentTarget.click() },
                   el("td", { class: "mono" }, d.sygnatura || "—"),
                   el("td", {}, d.tytul),
@@ -154,7 +194,7 @@
   function widokFolderu(i) {
     const f = konto.foldery[i];
     const wroc = () => panelGlowny("folder", i);
-    if (otwarteFoldery[i]) return widokListy(f.nazwa, otwarteFoldery[i], f.opis, () => panelGlowny("foldery"));
+    if (otwarteFoldery[i]) return widokListy(f.nazwa, otwarteFoldery[i], f.opis, { wstecz: () => panelGlowny("foldery"), powrot: wroc });
 
     const haslo = el("input", { id: "haslo", type: "password", autocomplete: "off", required: "" });
     const info = el("div", { class: "komunikat", role: "alert" });

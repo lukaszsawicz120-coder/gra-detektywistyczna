@@ -4,7 +4,8 @@ Strony internetowe do fizycznej gry kryminalnej:
 
 - **`strona/index.html`** — strona startowa gry,
 - **`strona/policja/`** — fikcyjny serwer policyjny: logowanie (imię i nazwisko + numer służbowy), akta sprawy, foldery chronione hasłem, wyszukiwarka w rejestrze,
-- **`strona/sledztwo/`** — stopniowane wskazówki, sprawdzanie odpowiedzi i finał (tekst / audio / wideo / obraz).
+- **`strona/sledztwo/`** — stopniowane wskazówki, 6 pytań (lista wyboru / kilka odpowiedzi), wskazanie winnego, kod z czarnej teczki, ostatnie pytanie i finał,
+- zegar gry (np. 2 h) startowany przyciskiem „Rozpocznij”, z karą minutową za złe odpowiedzi.
 
 ## Jak zmienić treść gry
 

@@ -120,5 +120,53 @@
     return out;
   }
 
-  window.Silnik = { normalizuj, odszyfrujHaslem, odszyfrujKluczem, sha256hex, kluczZTokenow, odkodujB64Json, pamiec, el, tekst, media, sciezka };
+  // ---------------- zegar gry (wspólny dla wszystkich stron)
+  const mem = pamiec("localStorage");
+  const Z = D.zegar;
+  const zegar = {
+    stan() { return mem.wez("zegar", null); },
+    wystartowal() { return !!this.stan(); },
+    start() { if (!this.stan()) mem.zapisz("zegar", { start: Date.now(), kara: 0, stop: null }); rysujZegar(); },
+    kara() {
+      const s = this.stan();
+      if (!s || s.stop || !Z || !Z.karaZaBladMinuty) return 0;
+      s.kara += Z.karaZaBladMinuty;
+      mem.zapisz("zegar", s);
+      rysujZegar(true);
+      return Z.karaZaBladMinuty;
+    },
+    stop() { const s = this.stan(); if (s && !s.stop) { s.stop = Date.now(); mem.zapisz("zegar", s); } rysujZegar(); },
+    pozostaloMs() {
+      const s = this.stan();
+      if (!s || !Z) return null;
+      const teraz = s.stop || Date.now();
+      return Z.minuty * 60000 - (teraz - s.start) - s.kara * 60000;
+    },
+    reset() { mem.usun("zegar"); rysujZegar(); },
+  };
+  let zegarEl = null;
+  function rysujZegar(mrugnij) {
+    if (!Z) return;
+    if (!zegarEl) {
+      zegarEl = el("div", { class: "zegar", role: "timer", "aria-live": "off" });
+      document.body.append(zegarEl);
+    }
+    const ms = zegar.pozostaloMs();
+    if (ms === null) { zegarEl.hidden = true; return; }
+    zegarEl.hidden = false;
+    const s = zegar.stan();
+    const ujemny = ms <= 0;
+    const r = Math.max(0, Math.floor(ms / 1000));
+    const hh = Math.floor(r / 3600), mm = Math.floor((r % 3600) / 60), ss = r % 60;
+    zegarEl.className = "zegar" + (ujemny ? " koniec" : ms < 15 * 60000 ? " malo" : "") + (s.stop ? " stop" : "");
+    zegarEl.textContent = ujemny ? (Z.komunikatKoniec || "Czas minął") : `${hh}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+    if (mrugnij) { zegarEl.classList.remove("kara"); void zegarEl.offsetWidth; zegarEl.classList.add("kara"); }
+  }
+  if (Z) {
+    document.addEventListener("DOMContentLoaded", () => rysujZegar());
+    setInterval(() => rysujZegar(), 1000);
+  }
+
+  window.Silnik = {
+    zegar, normalizuj, odszyfrujHaslem, odszyfrujKluczem, sha256hex, kluczZTokenow, odkodujB64Json, pamiec, el, tekst, media, sciezka };
 })();

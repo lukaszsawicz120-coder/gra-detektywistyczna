@@ -100,3 +100,24 @@ input:focus, select:focus { outline: 2px solid var(--tusz); }
   .kafle { grid-template-columns: 1fr; }
   .wiersz { flex-direction: column; }
 }
+
+/* zegar gry */
+.zegar { position: fixed; right: 16px; bottom: 16px; z-index: 50; background: var(--tusz); color: var(--papier); font-family: var(--maszyna); font-weight: 700; font-size: 1.1rem; padding: 8px 14px; box-shadow: 0 4px 16px rgba(0,0,0,.4); max-width: calc(100vw - 32px); }
+.zegar.malo { background: #a0681a; }
+.zegar.koniec { background: var(--czerwony); font-size: .85rem; }
+.zegar.stop { background: var(--zielony); }
+.zegar.kara { animation: kara .9s; }
+@keyframes kara { 0%, 100% { transform: none; } 20% { transform: scale(1.25); background: var(--czerwony); } }
+
+.opcje-kilka { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.opcje-kilka label { display: flex; gap: 10px; align-items: center; cursor: pointer; padding: 6px 10px; border: 1px solid var(--linia); background: #fff; }
+.opcje-kilka input { flex: none; width: 18px; height: 18px; padding: 0; }
+.oskarzenie { border: 2px solid var(--tusz); background: #fffaf0; padding: 20px; margin-top: 24px; }
+.oskarzenie h3 { font-family: var(--maszyna); text-transform: uppercase; }
+.wezwanie { text-align: center; padding: 20px; border: 3px double var(--czerwony); margin-top: 16px; }
+.wezwanie strong { display: block; font-family: var(--maszyna); font-size: 1.4rem; color: var(--czerwony); text-transform: uppercase; margin-bottom: 8px; }
+.zablokowane { color: var(--szary); font-style: italic; }
+.przycisk.start { font-size: 1.3rem; padding: 16px 40px; display: block; margin: 28px auto 0; }
+.podpowiedz-start { background: #fff3cd; border-left: 3px solid #a0681a; padding: 8px 12px; font-size: .92rem; }
+
+[hidden] { display: none !important; }

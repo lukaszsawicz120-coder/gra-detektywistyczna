@@ -14,14 +14,16 @@
     <p class="podtytul" id="podtytul"></p>
     <div class="wstep" id="wstep"></div>
 
-    <div class="kafle">
+    <button class="przycisk start" id="start" hidden>Rozpocznij</button>
+
+    <div class="kafle" id="kafle">
       <a class="kafel" href="sledztwo/">
         <strong>Śledztwo</strong>
         <span>Wskazówki, sprawdzanie odpowiedzi i finał sprawy.</span>
       </a>
       <a class="kafel" href="policja/">
         <strong>Serwer policyjny</strong>
-        <span>Potrzebujesz danych funkcjonariusza z dokumentów.</span>
+        <span>Zaloguj się danymi z przydziału sprawy.</span>
       </a>
     </div>
   </main>
@@ -35,6 +37,26 @@
     document.getElementById("podtytul").textContent = G.podtytul || "";
     document.getElementById("wstep").append(Silnik.tekst(G.wstep));
     document.title = G.tytul;
+
+    // Start gry: lektor + zegar. Kafle pokazują się po starcie (albo od razu, gdy zegar jest wyłączony).
+    const Z = window.DANE.zegar;
+    const start = document.getElementById("start");
+    const kafle = document.getElementById("kafle");
+    function pokaz() {
+      const ruszyl = !Z || Silnik.zegar.wystartowal();
+      start.hidden = ruszyl;
+      kafle.hidden = !ruszyl;
+    }
+    start.addEventListener("click", () => {
+      Silnik.zegar.start();
+      if (Z.startAudio) {
+        const a = Silnik.el("audio", { src: Silnik.sciezka(Z.startAudio), controls: "", class: "media-audio" });
+        start.after(a);
+        a.play().catch(() => {});
+      }
+      pokaz();
+    });
+    pokaz();
   </script>
 </body>
 </html>

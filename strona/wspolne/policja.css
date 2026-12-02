@@ -105,3 +105,25 @@ input:focus { outline: 2px solid var(--akcent); border-color: var(--akcent); }
   .tresc, .panel { padding: 18px; }
   .lista th:nth-child(3), .lista td:nth-child(3) { display: none; }
 }
+
+/* zegar gry */
+.zegar { position: fixed; right: 16px; bottom: 16px; z-index: 50; background: #0f2340; color: #fff; font-family: var(--mono); font-size: 1.05rem; padding: 8px 14px; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,.3); max-width: calc(100vw - 32px); }
+.zegar.malo { background: #b7791f; }
+.zegar.koniec { background: #c0392b; font-size: .85rem; }
+.zegar.stop { background: #1f8a4c; }
+.zegar.kara { animation: kara .9s; }
+@keyframes kara { 0%, 100% { transform: none; } 20% { transform: scale(1.25); background: #c0392b; } }
+
+.metryka { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: .92rem; margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--linia); background: #f7f9fc; }
+.metryka dt { color: var(--szary); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; align-self: center; }
+.metryka dd { margin: 0; font-family: var(--mono); }
+.metryka dd.status { color: var(--blad); font-weight: 700; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.galeria figure { margin: 0; border: 1px solid var(--linia); background: #fdfdfb; }
+.galeria img { width: 100%; display: block; cursor: zoom-in; }
+.galeria figcaption { font-size: .82rem; padding: 8px 10px; color: var(--szary); }
+.lupa { position: fixed; inset: 0; z-index: 100; background: rgba(10,15,25,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+.lupa img { max-width: 100%; max-height: 85vh; }
+.lupa p { color: #fff; font-size: .9rem; }
+
+[hidden] { display: none !important; }

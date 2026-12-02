@@ -1,96 +1,125 @@
 // =====================================================================
-//  TREŚĆ GRY — jedyny plik, który trzeba edytować, żeby wstawić fabułę.
+//  TREŚĆ GRY — jedyny plik, który trzeba edytować, żeby zmienić fabułę.
 // =====================================================================
 //
-//  Wszystko poniżej to PRZYKŁADOWE dane zastępcze ("Sprawa przykładowa").
-//  Podmień je na własną fabułę. Zasady:
+//  Zasady:
 //   - tekst wpisuj w cudzysłowach "..." albo `...` (ten drugi pozwala na wiele linii),
 //   - pusta linia w tekście = nowy akapit, **pogrubienie** działa,
-//   - obrazki / nagrania / PDF-y wrzucaj do folderu  strona/pliki/
+//   - obrazki / nagrania / filmy / PDF-y wrzucaj do folderu  strona/pliki/
 //     i wpisuj ścieżkę np. "pliki/zdjecie.jpg",
 //   - wielkość liter, polskie znaki, spacje i interpunkcja NIE mają znaczenia
-//     przy hasłach i odpowiedziach ("Stodoła" = "stodola" = "STO-DO-ŁA").
+//     przy hasłach i odpowiedziach ("Stodoła" = "stodola").
+//   - [W NAWIASACH KWADRATOWYCH] = tekst roboczy do podmiany, gdy będą gotowe teksty kart.
 //
 //  Po zmianie tego pliku uruchom:  node zbuduj.js
 //  (na Netlify / Vercel dzieje się to samo, automatycznie).
-//  Skrypt zamienia hasła i odpowiedzi na zaszyfrowane dane w strona/dane.js,
-//  więc gracz nie podejrzy ich w kodzie strony.
 // =====================================================================
 
 module.exports = {
 
   // ------------------------------------------------------------------
-  //  STRONA STARTOWA I STRONA GRY
+  //  START, ZEGAR I STRONA GŁÓWNA
   // ------------------------------------------------------------------
   gra: {
-    tytul: "Sprawa przykładowa",
-    podtytul: "Gra kryminalna — strona śledztwa",
-    wstep: `Witaj, detektywie. Wszystko, czego potrzebujesz, jest w kopercie.
+    tytul: "Sprawa Kacpra Bielskiego",
+    podtytul: "Akta ponownie otwarte",
+    wstep: `Sprawa śmierci Kacpra Bielskiego została umorzona 27 sierpnia 2024 roku jako samobójstwo.
 
-Tutaj znajdziesz **wskazówki**, jeśli utkniesz, oraz formularz, w którym sprawdzisz swoje ustalenia. Gdy odpowiesz poprawnie na wszystkie pytania, poznasz finał sprawy.`,
-    // true = kolejne pytanie pokazuje się dopiero po rozwiązaniu poprzedniego
-    pytaniaPoKolei: true,
-    komunikatBledu: "To się nie zgadza. Wróć do dokumentów.",
-    komunikatDobrze: "Zgadza się!",
+Masz przed sobą wszystkie akta. Masz dostęp do serwera policji. Masz dwie godziny.
+
+Kiedy będziesz gotowa, naciśnij **Rozpocznij**.`,
+    pytaniaPoKolei: false, // false = wszystkie 6 pytań widać od startu
+    komunikatBledu: "To się nie zgadza. Wróć do akt.",
+    komunikatDobrze: "Zgadza się.",
+  },
+
+  zegar: {
+    minuty: 120,
+    karaZaBladMinuty: 5,        // ile minut zabiera każda zła odpowiedź (0 = bez kary)
+    startAudio: "",             // np. "pliki/lektor-start.mp3"
+    komunikatKoniec: "Czas minął. Możesz grać dalej, ale prowadzący już wie.",
   },
 
   // ------------------------------------------------------------------
-  //  FIKCYJNY SERWER POLICYJNY
+  //  SERWER POLICJI
   // ------------------------------------------------------------------
   policja: {
     nazwaSystemu: "SEP — System Ewidencji Postępowań",
-    jednostka: "Komenda Powiatowa Policji w Brzozowie Wielkim",
+    jednostka: "Komenda Powiatowa Policji w Piasecznie",
     tekstLogowania: "Dostęp wyłącznie dla funkcjonariuszy. Wszystkie logowania są rejestrowane.",
     bladLogowania: "Odmowa dostępu. Nieprawidłowe dane funkcjonariusza.",
 
-    // Konta, na które da się zalogować. Gracz wpisuje imię i nazwisko + numer służbowy.
-    // Kolejność imienia i nazwiska nie ma znaczenia. Można dodać więcej kont,
-    // każde z innymi aktami.
     konta: [
       {
-        imieINazwisko: "Anna Nowak",
-        numerSluzbowy: "4471-BW",
-        stopien: "st. asp.",
-        powitanie: "Witaj w systemie. Masz dostęp do akt sprawy RSD-118/24.",
+        // Dane z karty „Przydział sprawy” (w kopercie). Kolejność imienia i nazwiska bez znaczenia.
+        imieINazwisko: "Imię Nazwisko",   // [PODMIEŃ na imię i nazwisko Twojej dziewczyny]
+        numerSluzbowy: "1701",            // [numer z karty „Przydział sprawy”]
+        stopien: "kom.",
+        powitanie: "Witaj, komisarzu. Przydzielono Ci do ponownej analizy sprawę RSD-2408/24.",
 
-        // Dokumenty widoczne od razu po zalogowaniu.
-        // Pola (wszystkie opcjonalne poza tytulem): sygnatura, data, tresc,
-        // obraz, audio, wideo, pdf
+        // Metryczka sprawy (na górze akt)
+        metryka: [
+          ["Sygnatura", "RSD-2408/24"],
+          ["Zdarzenie", "Zgon Kacpra Bielskiego, 23.08.2024"],
+          ["Miejsce", "Piaseczno, mieszkanie pokrzywdzonego"],
+          ["Prowadzący", "asp. Robert Wolski"],
+          ["Status", "UMORZONA 27.08.2024 — samobójstwo"],
+        ],
+
         dokumenty: [
           {
-            tytul: "Notatka służbowa — zgłoszenie zaginięcia",
-            sygnatura: "RSD-118/24/01",
-            data: "12.03.2024",
-            tresc: `W dniu 12.03.2024 o godz. 8:15 zgłosiła się Pani **Ewa Lis**, zgłaszając zaginięcie brata, Tomasza Lisa (lat 41).
+            tytul: "Postanowienie o umorzeniu dochodzenia",
+            sygnatura: "RSD-2408/24/11",
+            data: "27.08.2024",
+            tresc: `[TEKST JAK NA KARCIE 6 albo jej skrót.]
 
-Zaginiony był ostatnio widziany poprzedniego wieczoru w okolicy starej stodoły przy ul. Polnej.
+Uzasadnienie: list pożegnalny w kurtce, pismo potwierdzone przez matkę, rana na ręce leczonej wcześniej na SOR, brak śladów osób trzecich.
 
-To jest PRZYKŁADOWY tekst. Podmień go na własną fabułę w pliku tresc.js.`,
-          },
-          {
-            tytul: "Dokumentacja fotograficzna miejsca zdarzenia",
-            sygnatura: "RSD-118/24/02",
-            data: "12.03.2024",
-            obraz: "pliki/przyklad-zdjecie.svg",
-            tresc: "Fot. 1 — teren przy ul. Polnej. Widoczne ślady opon.",
+Sporządził: asp. Robert Wolski`,
           },
         ],
 
-        // Foldery zabezpieczone dodatkowym hasłem (hasło gracz znajdzie w dokumentach).
-        foldery: [
+        // Galeria zdjęć z oględzin (duże powiększenia)
+        galeria: [
+          { obraz: "pliki/przyklad-zdjecie.svg", podpis: "Fot. 1 — szkło na podłodze [zdjęcie do podmiany]" },
+          { obraz: "pliki/przyklad-zdjecie.svg", podpis: "Fot. 2 — kant szafki [zdjęcie do podmiany]" },
+          { obraz: "pliki/przyklad-zdjecie.svg", podpis: "Fot. 3 — suszarka z kubkiem [zdjęcie do podmiany]" },
+          { obraz: "pliki/przyklad-zdjecie.svg", podpis: "Fot. 4 — biurko, puste miejsce po dysku [zdjęcie do podmiany]" },
+        ],
+
+        // Dodatkowe zakładki z dokumentami
+        zakladki: [
           {
-            nazwa: "Monitoring miejski",
-            opis: "Nagrania z kamer — dostęp ograniczony.",
-            podpowiedzHasla: "Hasło: nazwa obiektu, przy którym stoi kamera nr 3.",
-            haslo: "latarnia",
+            nazwa: "Dziennik dyżurnego",
             dokumenty: [
               {
-                tytul: "Raport z przeglądu nagrań",
-                sygnatura: "RSD-118/24/07",
-                data: "14.03.2024",
-                tresc: `Kamera nr 3 (latarnia przy rynku) zarejestrowała ciemne kombi o godz. **21:40**.
+                tytul: "Wpis do dziennika — telefon na komisariat",
+                sygnatura: "DD-0822/14",
+                data: "22.08.2024, 18:12",
+                tresc: `[WPIS ROBOCZY — fakt do zatwierdzenia.]
 
-Numer rejestracyjny częściowo nieczytelny: BW 7…`,
+Dzwoni mężczyzna, przedstawia się jako Kacper Bielski. Chce rozmawiać z prowadzącym sprawę złotego zegarka. Poinformowano, że sprawę prowadzi asp. R. Wolski, nieobecny. Zgłaszający poprosi o kontakt.
+
+Kontakt zwrotny: brak adnotacji.`,
+              },
+            ],
+          },
+        ],
+
+        // Foldery z hasłem. Kod do tego folderu jest TYLKO w czarnej teczce.
+        foldery: [
+          {
+            nazwa: "Dowody dołączone po umorzeniu",
+            opis: "Karta SD z kamery na statywie. Odczyt: 02.09.2024. Status: nieprzejrzane.",
+            podpowiedzHasla: "Folder zabezpieczony kodem dowodu.",
+            haslo: "SD-2221", // [kod wydrukowany w czarnej teczce]
+            dokumenty: [
+              {
+                tytul: "RAW_LAST.mp4",
+                sygnatura: "RSD-2408/24/D-14",
+                data: "23.08.2024, 22:21",
+                wideo: "pliki/RAW_LAST.mp4", // [wgraj film do strona/pliki/]
+                tresc: "Materiał z karty SD kamery projektu. Obraz: podłoga. Nagranie urywa się po rozładowaniu baterii.",
               },
             ],
           },
@@ -98,96 +127,217 @@ Numer rejestracyjny częściowo nieczytelny: BW 7…`,
       },
     ],
 
-    // Rejestr osób / pojazdów: gracz wpisuje nazwisko, PESEL, numer rejestracyjny itp.
-    // i dostaje kartotekę. Każdy wpis może mieć kilka "kluczy" do wyszukania.
-    // Zostaw pustą listę [], jeśli nie chcesz wyszukiwarki.
+    // Wyszukiwarka osób. Karty 16 (skarga Piotra) i 19 (zegarek) są tylko tutaj.
     rejestr: [
       {
-        klucze: ["Marek Wiśniewski", "Wiśniewski", "BW 7312K"],
-        tytul: "Kartoteka: Marek Wiśniewski",
-        tresc: `Ur. 03.05.1979. Właściciel pojazdu: ciemnozielone kombi, nr rej. BW 7312K.
+        klucze: ["Kacper Bielski", "Bielski", "Kacper"],
+        tytul: "Kartoteka: Kacper Bielski",
+        tresc: `Lat 21, Piaseczno. Niekarany. Zmarły 23.08.2024 (RSD-2408/24, umorzone).
 
-Wcześniej notowany za wykroczenia drogowe.`,
+[dalsze dane do napisania]`,
       },
       {
-        klucze: ["Ewa Lis", "Lis"],
-        tytul: "Kartoteka: Ewa Lis",
-        tresc: "Ur. 21.11.1985. Niekarana. Siostra zaginionego.",
+        klucze: ["Hubert Kamiński", "Kamiński", "Hubert"],
+        tytul: "Kartoteka: Hubert Kamiński",
+        tresc: `Lat 22, zam. Warszawa. Niekarany. Świadek w sprawie RSD-2408/24, przesłuchany 25.08.2024 przez asp. R. Wolskiego.`,
+      },
+      {
+        klucze: ["Piotr"],
+        tytul: "Kartoteka: Piotr [nazwisko]",
+        tresc: `Sąsiad pokrzywdzonego. Niekarany.
+
+**Skarga z czerwca 2024** na hałas z mieszkania K. Bielskiego. Przyjął: asp. R. Wolski.
+
+[TEKST KARTY 16]`,
+      },
+      {
+        klucze: ["Patryk"],
+        tytul: "Kartoteka: Patryk [nazwisko]",
+        tresc: `Detektyw (licencja).
+
+**Zgłoszenie odnalezienia skradzionego zegarka, lipiec 2024.** Dotyczy kradzieży z 2019 r. Przyjął: asp. R. Wolski.
+
+[TEKST KARTY 19]`,
+      },
+      {
+        klucze: ["Amelka", "Amelia"],
+        tytul: "Kartoteka: Amelia [nazwisko]",
+        tresc: `Była partnerka pokrzywdzonego. Od 20.08.2024 hospitalizowana.
+
+[dalsze dane do napisania]`,
       },
     ],
   },
 
   // ------------------------------------------------------------------
-  //  WSKAZÓWKI (stopniowane — gracz odsłania je po kolei)
+  //  WSKAZÓWKI (odsłaniane po kolei; ostatnia = rozwiązanie)
   // ------------------------------------------------------------------
   wskazowki: [
     {
       temat: "Jak zalogować się do serwera policji?",
       kroki: [
-        "Poszukaj w dokumentach podpisu funkcjonariuszki prowadzącej sprawę.",
-        "Numer służbowy stoi zwykle obok podpisu na notatkach służbowych.",
-        { etykieta: "Rozwiązanie", tresc: "Anna Nowak, numer 4471-BW." },
+        "W kopercie jest karta z przydziałem sprawy.",
+        { etykieta: "Rozwiązanie", tresc: "Imię i nazwisko oraz numer służbowy z karty „Przydział sprawy”." },
       ],
     },
     {
-      temat: "Hasło do folderu z monitoringiem",
+      temat: "Pytanie 1 — o co Hubert był zazdrosny?",
       kroki: [
-        "Na mapie z kamerami każda ma numer.",
-        { etykieta: "Rozwiązanie", tresc: "Kamera nr 3 stoi przy latarni. Hasło: latarnia." },
+        "Nie wszystko, co brzmi jak zazdrość o dziewczynę, nią jest.",
+        "Porównaj, kto robił zadania w harmonogramie, z tym, kto jest podpisany na okładce.",
+        { etykieta: "Rozwiązanie", tresc: "O projekt i uznanie za niego." },
       ],
     },
     {
-      temat: "Kto jest sprawcą?",
+      temat: "Pytanie 2 — skąd rana na dłoni?",
       kroki: [
-        "Monitoring pokazuje samochód. Do kogo należy?",
-        "Sprawdź numer rejestracyjny w rejestrze na serwerze policji.",
-        { etykieta: "Rozwiązanie", tresc: "Marek Wiśniewski." },
+        "Sprawdź datę na karcie z SOR.",
+        "Kto wzywał karetkę 19.08 i co powiedział?",
+        { etykieta: "Rozwiązanie", tresc: "Szkło ze szklanki rzuconej przez Amelkę 19.08." },
+      ],
+    },
+    {
+      temat: "Pytanie 3 — kto słyszał, co się działo?",
+      kroki: [
+        "Kto mieszka najbliżej?",
+        { etykieta: "Rozwiązanie", tresc: "Piotr: kłótnię ok. 21:50, trzask drzwi ok. 22:00, potem ciszę." },
+      ],
+    },
+    {
+      temat: "Pytanie 4 — kto miał powód być złym na Kacpra?",
+      kroki: [
+        "Poszukaj też w wyszukiwarce na serwerze policji.",
+        "Są cztery takie osoby. Wystarczą trzy.",
+        { etykieta: "Rozwiązanie", tresc: "Hubert, Amelka, Piotr, Patryk." },
+      ],
+    },
+    {
+      temat: "Pytanie 5 — czego Kacper chciał?",
+      kroki: [
+        "List w kurtce nie jest jedyną kartką, którą Kacper napisał 22.08.",
+        { etykieta: "Rozwiązanie", tresc: "Pogodzić się z Hubertem i wpisać go jako współautora." },
+      ],
+    },
+    {
+      temat: "Pytanie 6 — dlaczego policja uznała samobójstwo?",
+      kroki: [
+        "Przeczytaj uzasadnienie postanowienia o umorzeniu.",
+        { etykieta: "Rozwiązanie", tresc: "List, pismo potwierdzone przez matkę, cięcie na ręce szytej na SOR, brak śladów osób trzecich." },
       ],
     },
   ],
 
   // ------------------------------------------------------------------
-  //  PYTANIA ŚLEDZTWA
-  //  typ: "tekst" (gracz wpisuje) albo "wybor" (gracz wybiera z listy)
-  //  odpowiedzi: lista poprawnych wariantów (wystarczy jeden pasujący)
-  //  falszyweTropy (opcjonalnie): zła odpowiedź -> komentarz, który gracz zobaczy,
-  //    gdy da się złapać na fałszywy trop (zamiast zwykłego "To się nie zgadza")
+  //  6 PYTAŃ ŚLEDZTWA
+  //  typ: "wybor" (jedna odpowiedź), "kilka" (zaznacz kilka), "tekst" (wpisz)
+  //  falszyweTropy: zła odpowiedź -> komentarz zamiast zwykłego „To się nie zgadza”
   // ------------------------------------------------------------------
   pytania: [
     {
-      pytanie: "Kto jest sprawcą?",
+      pytanie: "O co Hubert był zazdrosny?",
       typ: "wybor",
-      opcje: ["Ewa Lis", "Marek Wiśniewski", "Jan Kowal", "Zofia Dąb"],
-      odpowiedzi: ["Marek Wiśniewski"],
+      opcje: ["O dziewczynę Kacpra", "O projekt i uznanie za niego", "O pieniądze ze sprzedaży projektu", "O złoty zegarek", "O przyjaźń Kacpra z Amelką"],
+      odpowiedzi: ["O projekt i uznanie za niego"],
       falszyweTropy: {
-        "Ewa Lis": "Siostra zgłosiła zaginięcie, ale sprawdź jej alibi w aktach. To nie ona.",
+        "O dziewczynę Kacpra": "Tak to wygląda w wiadomościach. Ale czy na pewno chodzi o dziewczynę?",
       },
     },
     {
-      pytanie: "O której godzinie samochód sprawcy zarejestrowała kamera?",
-      typ: "tekst",
-      podpowiedzFormatu: "np. 18:05",
-      odpowiedzi: ["21:40"],
+      pytanie: "Skąd wzięła się świeża rana na dłoni Kacpra?",
+      typ: "wybor",
+      opcje: ["Sam się okaleczył", "Amelka go zaatakowała", "Skaleczył się szkłem ze szklanki rzuconej przez Amelkę", "Zranił się przy pracy nad projektem", "Pobił się z Piotrem"],
+      odpowiedzi: ["Skaleczył się szkłem ze szklanki rzuconej przez Amelkę"],
+      falszyweTropy: {
+        "Sam się okaleczył": "Tak uznała policja. Sprawdź, kto wzywał karetkę i co mówił.",
+        "Amelka go zaatakowała": "Ostro. Ale przeczytaj jeszcze raz wiadomości z 19.08.",
+      },
     },
     {
-      pytanie: "Gdzie ostatnio widziano zaginionego?",
-      typ: "tekst",
-      odpowiedzi: ["stodoła", "stara stodoła", "przy starej stodole", "ulica Polna", "Polna"],
+      pytanie: "Kto słyszał, co działo się u Kacpra tego wieczoru, i co usłyszał?",
+      typ: "wybor",
+      opcje: [
+        "Piotr: kłótnię ok. 21:50, trzask drzwi ok. 22:00, potem ciszę",
+        "Piotr: krzyk i upadek ok. 22:20",
+        "Patryk: kłótnię przez otwarte okno",
+        "Matka Kacpra: rozmowę telefoniczną z synem",
+        "Nikt niczego nie słyszał",
+      ],
+      odpowiedzi: ["Piotr: kłótnię ok. 21:50, trzask drzwi ok. 22:00, potem ciszę"],
+    },
+    {
+      pytanie: "Kto miał powód, żeby być złym na Kacpra? Zaznacz wszystkie osoby.",
+      typ: "kilka",
+      opcje: ["Hubert", "Amelka", "Piotr", "Patryk", "Matka Kacpra", "Robert Wolski"],
+      odpowiedzi: ["Hubert", "Amelka", "Piotr", "Patryk"],
+      minimum: 3, // wystarczy trafić 3 z 4, bez żadnej złej osoby
+    },
+    {
+      pytanie: "Czego Kacper chciał w ostatnich dniach życia?",
+      typ: "wybor",
+      opcje: ["Umrzeć", "Pogodzić się z Hubertem i wpisać go jako współautora", "Sprzedać projekt", "Wrócić do Amelki", "Wyjechać z Piaseczna"],
+      odpowiedzi: ["Pogodzić się z Hubertem i wpisać go jako współautora"],
+      falszyweTropy: {
+        "Umrzeć": "Tak wygląda list. Ale to nie jedyna kartka, którą Kacper napisał 22.08.",
+      },
+    },
+    {
+      pytanie: "Na jakiej podstawie policja uznała śmierć za samobójstwo?",
+      typ: "wybor",
+      opcje: [
+        "List, pismo potwierdzone przez matkę, cięcie na ręce szytej na SOR, brak śladów osób trzecich",
+        "Zeznanie Piotra, który słyszał upadek",
+        "Nagranie z kamery sklepu",
+        "Opinia psychiatry ze szpitala",
+        "Przyznanie się świadka",
+      ],
+      odpowiedzi: ["List, pismo potwierdzone przez matkę, cięcie na ręce szytej na SOR, brak śladów osób trzecich"],
     },
   ],
 
   // ------------------------------------------------------------------
-  //  FINAŁ — odsłania się po poprawnych odpowiedziach na wszystkie pytania
+  //  WSKAZANIE WINNEGO (odblokowuje się po 6 dobrych odpowiedziach)
+  // ------------------------------------------------------------------
+  oskarzenie: {
+    pytanie: "Kto odpowiada za śmierć Kacpra?",
+    opcje: ["Hubert Kamiński", "Robert Wolski", "Piotr", "Amelka", "Patryk", "Matka Kacpra", "Nikt. To było samobójstwo."],
+    komunikatBledu: "Akta mówią coś innego. Szukaj dalej.",
+    reakcje: [
+      {
+        odpowiedzi: ["Robert Wolski"],
+        tytul: "Zawołaj prowadzącego",
+        tresc: "Prowadzący ma dla Ciebie jeszcze jedną teczkę.",
+      },
+      {
+        odpowiedzi: ["Hubert Kamiński"],
+        tytul: "Zawołaj prowadzącego",
+        tresc: "Miałaś rację od początku. Prowadzący ma dla Ciebie jeszcze jedną teczkę.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------
+  //  KOD Z CZARNEJ TECZKI + OSTATNIE PYTANIE
+  //  (ten sam kod otwiera folder na serwerze policji — wpisz go w obu miejscach)
+  // ------------------------------------------------------------------
+  koniec: {
+    kod: "SD-2221",
+    opisPola: "Kod dowodu z czarnej teczki",
+    pytanie: "Kto był w mieszkaniu Kacpra o 22:21?",
+    typ: "wybor",
+    opcje: ["Hubert Kamiński", "Robert Wolski", "Piotr", "Amelka", "Patryk", "Nikt"],
+    odpowiedzi: ["Hubert Kamiński"],
+  },
+
+  // ------------------------------------------------------------------
+  //  FINAŁ
   // ------------------------------------------------------------------
   final: {
     tytul: "Sprawa zamknięta",
-    tresc: `Gratulacje, detektywie!
+    tresc: `[TEKST FINAŁU DO NAPISANIA]
 
-Marek Wiśniewski został zatrzymany w swoim domu. Tomasz Lis odnalazł się cały i zdrowy.
-
-To jest PRZYKŁADOWY finał. Tu wstawisz zakończenie swojej historii.`,
-    audio: "",   // np. "pliki/final.mp3"
-    wideo: "",   // np. "pliki/final.mp4"
-    obraz: "",   // np. "pliki/final.jpg"
+Hubert Kamiński wrócił do mieszkania o 22:18. Kacper zginął o 22:26. Nikt nie chciał tej śmierci, a jednak ktoś za nią odpowiada.`,
+    audio: "",   // np. "pliki/lektor-final.mp3"
+    wideo: "",
+    obraz: "",
   },
 };
