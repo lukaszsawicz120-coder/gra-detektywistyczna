@@ -301,16 +301,15 @@ Kontakt zwrotny: brak adnotacji.`,
     pytanie: "Kto odpowiada za śmierć Kacpra?",
     opcje: ["Hubert Kamiński", "Robert Wolski", "Piotr", "Amelka", "Patryk", "Matka Kacpra", "Nikt. To było samobójstwo."],
     komunikatBledu: "Akta mówią coś innego. Szukaj dalej.",
+    // Tylko Robert prowadzi do czarnej teczki. Hubert to celowy fałszywy trop: ma być oczyszczony.
+    falszyweTropy: {
+      "Hubert Kamiński": "[DO NAPISANIA] Akta oczyszczają Huberta. Wyszedł przed 22:00 i nic go nie łączy z tym, co stało się później. Szukaj dalej.",
+    },
     reakcje: [
       {
         odpowiedzi: ["Robert Wolski"],
         tytul: "Zawołaj prowadzącego",
         tresc: "Prowadzący ma dla Ciebie jeszcze jedną teczkę.",
-      },
-      {
-        odpowiedzi: ["Hubert Kamiński"],
-        tytul: "Zawołaj prowadzącego",
-        tresc: "Miałaś rację od początku. Prowadzący ma dla Ciebie jeszcze jedną teczkę.",
       },
     ],
   },

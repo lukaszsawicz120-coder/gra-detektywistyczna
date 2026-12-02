@@ -159,8 +159,13 @@
             for (const blob of O.reakcje) { r = await odszyfrujHaslem(blob, pole.value); if (r) break; }
             przycisk.disabled = false;
             if (!r) {
+              let komentarz = null;
+              for (const pul of O.pulapki || []) {
+                const w = await odszyfrujHaslem(pul, pole.value);
+                if (w) { komentarz = w.komentarz; break; }
+              }
               info.className = "komunikat blad";
-              info.textContent = dopiszKare(O.komunikatBledu || G.komunikatBledu);
+              info.textContent = dopiszKare(komentarz || O.komunikatBledu || G.komunikatBledu);
               trzes(form);
               return;
             }

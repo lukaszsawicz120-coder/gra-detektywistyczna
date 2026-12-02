@@ -131,6 +131,7 @@ const oskarzenie = O && {
   opcje: O.opcje || [],
   komunikatBledu: O.komunikatBledu || "",
   reakcje: (O.reakcje || []).flatMap((r) => r.odpowiedzi.map((o) => szyfrujHaslem({ tytul: r.tytul, tresc: r.tresc }, o))),
+  pulapki: Object.entries(O.falszyweTropy || {}).map(([odp, komentarz]) => szyfrujHaslem({ komentarz }, odp)),
 };
 
 const K = T.koniec;
