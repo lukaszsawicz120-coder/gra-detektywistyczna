@@ -1,33 +1,13 @@
-# Gra detektywistyczna — strony WWW
+# SEP · KPP Piaseczno — strona do gry „Sprawa RSD-412/24”
 
-Strony internetowe do fizycznej gry kryminalnej:
+Zwykła strona bez budowania: wszystko leży w folderze `strona/`.
 
-- **`strona/index.html`** — strona startowa gry,
-- **`strona/policja/`** — fikcyjny serwer policyjny: logowanie (imię i nazwisko + numer służbowy), akta sprawy, foldery chronione hasłem, wyszukiwarka w rejestrze,
-- **`strona/sledztwo/`** — stopniowane wskazówki, 6 pytań (lista wyboru / kilka odpowiedzi), wskazanie winnego, kod z czarnej teczki, ostatnie pytanie i finał,
-- zegar gry (np. 2 h) startowany przyciskiem „Rozpocznij”, z karą minutową za złe odpowiedzi.
+- `strona/index.html`, `gra.js`, `styl.css` — 7 ekranów: logowanie Zosi, pulpit sprawy, akta uzupełniające (45. i 75. minuta), zgłoszenie sprawcy, logowanie na konto asp. Sadowskiego, notatka Sadowskiego, panel prowadzącego.
+- `strona/sd-d86b0d5169/` — nagranie RAW, otwierane tylko kodem QR z karty E. Plik wideo wrzuć tam jako `nagranie.mp4`.
 
-## Jak zmienić treść gry
+## Jak działa w grze
+- Zegar „Do archiwum” (2 h) rusza przy pierwszym logowaniu Zosi. Stan gry zapisuje się w jej przeglądarce.
+- 45. minuta: zeznanie uzupełniające Piotra. 75. minuta: telefon na komisariat i wpis o czarnej teczce; od tej chwili działa hasło Sadowskiego (6 cyfr w dowolnej kolejności). 3 złe hasła = blokada na 1 minutę.
+- Panel prowadzącego: 5 szybkich stuknięć w tarczę w lewym górnym rogu (albo adres `#/prowadzacy`). Pauza, ±5 min, skok do 45./75. minuty, zdjęcie blokady, nowa gra, lista zgłoszeń.
 
-Cała fabuła (nazwiska, hasła, dokumenty, pytania, odpowiedzi, wskazówki, finał) jest w **jednym pliku: `tresc.js`**.
-Obrazki, nagrania i PDF-y wrzuca się do `strona/pliki/`.
-
-Po zmianie `tresc.js` trzeba uruchomić `node zbuduj.js` — skrypt szyfruje hasła i odpowiedzi do pliku `strona/dane.js`.
-Na Netlify i Vercel dzieje się to automatycznie przy każdej publikacji (ustawienia są w `netlify.toml` i `vercel.json`).
-
-## Zabezpieczenia
-
-Hasła i odpowiedzi nie są zapisane jawnym tekstem na stronie. Treści za logowaniem, w folderach i finał są zaszyfrowane (AES-GCM, klucz z hasła przez PBKDF2), a odblokowuje je dopiero poprawne hasło lub komplet poprawnych odpowiedzi. Wielkość liter, polskie znaki, spacje i interpunkcja nie mają znaczenia przy wpisywaniu.
-
-## Podgląd na komputerze
-
-```
-node zbuduj.js
-cd strona && python3 -m http.server 8000
-```
-i otwórz http://localhost:8000
-
-## Publikacja za darmo
-
-- **Netlify**: „Add new site” → „Import from GitHub” → wybierz to repozytorium (ustawienia wczytają się same).
-- **Vercel**: „Add New Project” → wybierz to repozytorium (ustawienia wczytają się same).
+Ustawienia (minuty, czas gry) są na górze pliku `strona/gra.js`. Hasła są zapisane tylko jako skróty SHA-256.

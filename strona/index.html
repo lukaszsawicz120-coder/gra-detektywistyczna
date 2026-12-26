@@ -1,62 +1,18 @@
 <!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Gra kryminalna</title>
-  <link rel="stylesheet" href="wspolne/gra.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#151515">
+<title>SEP · KPP Piaseczno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl.css">
 </head>
 <body>
-  <main class="kartka">
-    <div class="pieczatka">ŚCIŚLE TAJNE</div>
-    <h1 id="tytul"></h1>
-    <p class="podtytul" id="podtytul"></p>
-    <div class="wstep" id="wstep"></div>
-
-    <button class="przycisk start" id="start" hidden>Rozpocznij</button>
-
-    <div class="kafle" id="kafle">
-      <a class="kafel" href="sledztwo/">
-        <strong>Śledztwo</strong>
-        <span>Wskazówki, sprawdzanie odpowiedzi i finał sprawy.</span>
-      </a>
-      <a class="kafel" href="policja/">
-        <strong>Serwer policyjny</strong>
-        <span>Zaloguj się danymi z przydziału sprawy.</span>
-      </a>
-    </div>
-  </main>
-
-  <script>window.PREFIKS = "";</script>
-  <script src="dane.js"></script>
-  <script src="wspolne/silnik.js"></script>
-  <script>
-    const G = window.DANE.gra;
-    document.getElementById("tytul").textContent = G.tytul;
-    document.getElementById("podtytul").textContent = G.podtytul || "";
-    document.getElementById("wstep").append(Silnik.tekst(G.wstep));
-    document.title = G.tytul;
-
-    // Start gry: lektor + zegar. Kafle pokazują się po starcie (albo od razu, gdy zegar jest wyłączony).
-    const Z = window.DANE.zegar;
-    const start = document.getElementById("start");
-    const kafle = document.getElementById("kafle");
-    function pokaz() {
-      const ruszyl = !Z || Silnik.zegar.wystartowal();
-      start.hidden = ruszyl;
-      kafle.hidden = !ruszyl;
-    }
-    start.addEventListener("click", () => {
-      Silnik.zegar.start();
-      if (Z.startAudio) {
-        const a = Silnik.el("audio", { src: Silnik.sciezka(Z.startAudio), controls: "", class: "media-audio" });
-        start.after(a);
-        a.play().catch(() => {});
-      }
-      pokaz();
-    });
-    pokaz();
-  </script>
+<div id="app"></div>
+<script src="gra.js"></script>
 </body>
 </html>
