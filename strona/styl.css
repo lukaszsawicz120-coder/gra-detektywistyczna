@@ -41,7 +41,7 @@ input:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
 .wiersz { display: flex; gap: 12px; padding: 7px 0; border-top: 1px solid #ece9e3; font-size: 14px; }
 .wiersz:first-of-type { border-top: 0; }
 .wiersz .k { width: 96px; flex: none; color: var(--mut); }
-.wiersz .v { flex: 1; }
+.wiersz .v { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .wiersz .v.czerwony { color: var(--acc); font-weight: 600; }
 .sygn { font-family: var(--mono); font-size: 12px; color: var(--mut); }
 .duza-sygn { font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 2px 0 10px; }
@@ -54,7 +54,7 @@ input:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
 .menu .strz { font-size: 22px; color: var(--mut); }
 .nowy { background: var(--acc); color: #fff; font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 10px; white-space: nowrap; }
 
-.wstecz { font-size: 14px; text-decoration: none; font-weight: 600; align-self: flex-start; padding: 4px 0; }
+.wstecz { font-size: 14px; text-decoration: none; font-weight: 600; align-self: flex-start; padding: 10px 12px 10px 0; margin: -6px 0; }
 .baner { border: 2px solid var(--acc); color: var(--acc); background: #fff; border-radius: 6px; padding: 12px 14px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 10px; }
 .baner::before { content: ''; width: 10px; height: 10px; border-radius: 5px; background: var(--acc); flex: none; }
 .komunikat { background: #fff; border: 1px solid var(--ink); border-radius: 6px; padding: 14px 16px; }
