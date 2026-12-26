@@ -125,7 +125,7 @@
       wiersz('Zdarzenie', 'Zgon Kacpra Bielskiego, 23.08.2024') + wiersz('Prowadzący', 'asp. Robert Wolski') +
       wiersz('Status', 'UMORZONA 27.08.2024', true) + wiersz('Archiwum', 'dziś, po upływie czasu') + '</div>' +
       '<nav class="menu">' +
-      '<a href="#/akta"><div style="flex:1"><div class="t">Akta uzupełniające</div><div class="s">Dokumenty dołączone po umorzeniu</div></div>' + plakietka + '<span class="strz" aria-hidden="true">›</span></a>' +
+      '<a href="#/akta"><div style="flex:1"><div class="t">Akta uzupełniające</div><div class="s">Dokumenty dołączone później</div></div>' + plakietka + '<span class="strz" aria-hidden="true">›</span></a>' +
       '<a href="#/zgloszenie"><div style="flex:1"><div class="t">Zgłoś osobę odpowiedzialną</div><div class="s">Imię i nazwisko sprawcy</div></div><span class="strz" aria-hidden="true">›</span></a>' +
       '<a href="#/konto"><div style="flex:1"><div class="t">Zaloguj na inne konto</div><div class="s">Dla funkcjonariuszy z uprawnieniami</div></div><span class="strz" aria-hidden="true">›</span></a>' +
       '</nav>' +
@@ -136,7 +136,7 @@
   ekrany.akta = function () {
     var n = ileDokumentow();
     S.widziane = n; zapisz();
-    var tresc = n === 0 ? '<p class="pusto">Brak dokumentów dołączonych po umorzeniu.</p>' :
+    var tresc = n === 0 ? '<p class="pusto">Brak dokumentów dołączonych później.</p>' :
       (n >= 2 ? '<div class="baner">Akta uzupełniono (2)</div>' + DOK_TELEFON : '') +
       '<div class="baner">Akta uzupełniono (1)</div>' + DOK_PIOTR;
     return naglowek(ZOSIA, true) + '<main>' + WSTECZ + '<h1>Akta uzupełniające</h1>' + tresc + '</main>' + STOPKA;
@@ -195,7 +195,7 @@
         if (S.proby >= LIMIT_PROB) { S.proby = 0; S.blokadaDo = teraz() + BLOKADA_S * 1000; }
         zapisz();
         document.getElementById('haslo').value = '';
-        msg.innerHTML = '<div class="blad"><div class="g">Nieprawidłowe hasło.</div><div class="d">Hasło: 6 cyfr. Każda leży tam, gdzie czegoś brakuje w aktach.</div></div>';
+        msg.innerHTML = '<div class="blad"><div class="g">Nieprawidłowe hasło.</div><div class="d">Hasło: 6 cyfr. Każda leży tam, gdzie czegoś brakuje w aktach. Każda należy do innej osoby. Kolejność dowolna.</div></div>';
         odswiezBlokade();
       });
     });
