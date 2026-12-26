@@ -46,9 +46,37 @@
   function mss(s) { var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
   function skrot(t) {
     var dane = new TextEncoder().encode(SOL + t);
+    // bez https (np. strona otwarta z komputera przez wi-fi) przeglądarka nie udostępnia crypto.subtle
+    if (!window.crypto || !crypto.subtle) return Promise.resolve(sha256(dane));
     return crypto.subtle.digest('SHA-256', dane).then(function (b) {
       return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
     });
+  }
+  function sha256(dane) {
+    var K = [], H = [], w = [], n, i, j, x = 2;
+    function ulamek(v) { return ((v - Math.floor(v)) * 4294967296) | 0; }
+    function obrot(v, b) { return (v >>> b) | (v << (32 - b)); }
+    for (; K.length < 64; x++) {
+      for (i = 2; i * i <= x && x % i; i++);
+      if (i * i > x) { if (H.length < 8) H.push(ulamek(Math.sqrt(x))); K.push(ulamek(Math.cbrt(x))); }
+    }
+    var b = Array.prototype.slice.call(dane), bity = b.length * 8;
+    b.push(128); while (b.length % 64 !== 56) b.push(0);
+    b.push(0, 0, 0, 0, bity >>> 24, bity >>> 16 & 255, bity >>> 8 & 255, bity & 255);
+    for (n = 0; n < b.length; n += 64) {
+      for (j = 0; j < 64; j++) {
+        if (j < 16) { i = n + j * 4; w[j] = b[i] << 24 | b[i + 1] << 16 | b[i + 2] << 8 | b[i + 3]; }
+        else w[j] = (w[j - 16] + (obrot(w[j - 15], 7) ^ obrot(w[j - 15], 18) ^ (w[j - 15] >>> 3)) + w[j - 7] + (obrot(w[j - 2], 17) ^ obrot(w[j - 2], 19) ^ (w[j - 2] >>> 10))) | 0;
+      }
+      var a = H.slice();
+      for (j = 0; j < 64; j++) {
+        var t1 = (a[7] + (obrot(a[4], 6) ^ obrot(a[4], 11) ^ obrot(a[4], 25)) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[j] + w[j]) | 0;
+        var t2 = ((obrot(a[0], 2) ^ obrot(a[0], 13) ^ obrot(a[0], 22)) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]))) | 0;
+        a = [(t1 + t2) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+      }
+      H = H.map(function (v, k) { return (v + a[k]) | 0; });
+    }
+    return H.map(function (v) { return ('0000000' + (v >>> 0).toString(16)).slice(-8); }).join('');
   }
   function idz(trasa) { location.hash = '#/' + trasa; }
 
@@ -169,7 +197,7 @@
     return naglowek(ZOSIA, true) + '<main>' + WSTECZ + '<h1>Zaloguj na inne konto</h1>' +
       '<form id="f" novalidate style="display:flex;flex-direction:column;gap:18px">' +
       '<div><label for="imie">Imię i nazwisko</label><input type="text" id="imie" autocomplete="off" autocapitalize="words"></div>' +
-      '<div><label for="haslo">Hasło · 6 cyfr</label><input type="password" id="haslo" inputmode="numeric" maxlength="12" autocomplete="off"></div>' +
+      '<div><label for="haslo">Hasło · 6 cyfr</label><input type="password" id="haslo" inputmode="numeric" maxlength="40" autocomplete="off"></div>' +
       '<button class="przycisk" type="submit" id="zaloguj">Zaloguj</button></form>' +
       '<div id="msg" role="alert"></div><div id="blok"></div>' +
       '</main>' + STOPKA;
@@ -275,7 +303,7 @@
     var t = trasa();
     if (t !== 'prowadzacy') {
       if (!S.zalogowana) t = 'logowanie';
-      else if (!ekrany[t] || t === 'logowanie' || t === 'sadowski') t = 'pulpit';
+      else if (!Object.prototype.hasOwnProperty.call(ekrany, t) || t === 'logowanie' || t === 'sadowski') t = 'pulpit';
     }
     obecny = t;
     document.body.className = '';
